@@ -6,6 +6,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 public class ProductCardPanel extends JPanel {
     private Product product;
@@ -18,11 +19,19 @@ public class ProductCardPanel extends JPanel {
 
         // Product image
         JLabel imageLabel = new JLabel();
-        try {
-            ImageIcon icon = new ImageIcon(getClass().getResource("/images/" + product.getImagePath()));
-            Image scaledImage = icon.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
-            imageLabel.setIcon(new ImageIcon(scaledImage));
-        } catch (Exception e) {
+        File imageFile = new File("resources/images/" + product.getImagePath());
+        if (imageFile.exists()) {
+            try {
+                ImageIcon icon = new ImageIcon(imageFile.getAbsolutePath());
+                Image scaledImage = icon.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+                imageLabel.setIcon(new ImageIcon(scaledImage));
+            } catch (Exception e) {
+                imageLabel.setBackground(UIConstants.MUTED_GRAY);
+                imageLabel.setOpaque(true);
+                imageLabel.setText("Image Error");
+                imageLabel.setForeground(Color.WHITE);
+            }
+        } else {
             imageLabel.setBackground(UIConstants.MUTED_GRAY);
             imageLabel.setOpaque(true);
             imageLabel.setText("No Image");
