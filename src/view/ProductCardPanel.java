@@ -1,0 +1,78 @@
+package view;
+
+import model.Product;
+import util.UIConstants;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class ProductCardPanel extends JPanel {
+    private Product product;
+
+    public ProductCardPanel(Product product) {
+        this.product = product;
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setBackground(UIConstants.WARM_BEIGE);
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        // Product image placeholder
+        JPanel imagePlaceholder = new JPanel();
+        imagePlaceholder.setBackground(UIConstants.MUTED_GRAY);
+        imagePlaceholder.setMaximumSize(new Dimension(120, 120));
+        imagePlaceholder.setPreferredSize(new Dimension(120, 120));
+        imagePlaceholder.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(imagePlaceholder);
+
+        add(Box.createVerticalStrut(8));
+
+        // Product name
+        JLabel nameLabel = new JLabel(product.getName());
+        nameLabel.setFont(UIConstants.FONT_BODY);
+        nameLabel.setForeground(UIConstants.DEEP_BROWN);
+        nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(nameLabel);
+
+        // Brand
+        JLabel brandLabel = new JLabel(product.getBrand());
+        brandLabel.setFont(UIConstants.FONT_SMALL);
+        brandLabel.setForeground(UIConstants.MUTED_GRAY);
+        brandLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(brandLabel);
+
+        // Origin flag
+        JLabel originLabel = new JLabel(product.getOrigin());
+        originLabel.setFont(new Font("Segoe UI", Font.PLAIN, 18));
+        originLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(originLabel);
+
+        // Price
+        JLabel priceLabel = new JLabel(String.format("৳%.0f", product.getPrice()));
+        priceLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        priceLabel.setForeground(UIConstants.ACCENT_GOLD);
+        priceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(priceLabel);
+
+        add(Box.createVerticalStrut(8));
+
+        // View Details button
+        JButton detailsBtn = new JButton("View Details");
+        detailsBtn.setMaximumSize(new Dimension(120, 30));
+        detailsBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        detailsBtn.setFont(UIConstants.FONT_SMALL);
+        detailsBtn.setBackground(UIConstants.ROSE_GOLD);
+        detailsBtn.setForeground(Color.WHITE);
+        UIConstants.styleButton(detailsBtn);
+        detailsBtn.setCursor(UIConstants.HAND_CURSOR);
+
+        detailsBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                ProductDetailPanel.setProduct(product);
+                MainFrame.navigate("DETAIL");
+            }
+        });
+
+        add(detailsBtn);
+    }
+}

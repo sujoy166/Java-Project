@@ -1,0 +1,13 @@
+1|COSRX Snail Mucin Serum|COSRX|South Korea|Serum|Advanced hydrating serum with snail secretion filtrate|Snail Secretion Filtrate, Glycerin, Betaine|1850.0|50|cosrx_snail_mucin.png
+2|Laneige Water Sleeping Mask|Laneige|South Korea|Mask|Intensive hydrating mask for overnight treatment|Water, Glycerin, Propylene Glycol, Hyaluronic Acid|2200.0|45|laneige_sleeping_mask.png
+3|SK-II Facial Treatment Essence|SK-II|Japan|Toner|Premium essence with Pitera for brightening and smoothing|Pitera, Water, Methylpropanediol, Glycerin|7500.0|30|skii_essence.png
+4|Hada Labo Gokujyun Lotion|Hada Labo|Japan|Toner|Lightweight hydrating toner with hyaluronic acid|Hyaluronic Acid, Glycerin, Water|1600.0|60|hada_labo_lotion.png
+5|Tatcha The Water Cream|Tatcha|Japan|Moisturizer|Lightweight, hydrating facial moisturizer|Water, Glycerin, Bladderwrack Extract|4800.0|40|tatcha_water_cream.png
+6|La Roche-Posay Cicaplast Baume|La Roche-Posay|France|Moisturizer|Soothing moisturizer for sensitive skin|Niacinamide, Ceramides, Thermal Spring Water|2900.0|55|laroche_cicaplast.png
+7|Vichy Mineral 89 Booster|Vichy|France|Serum|Mineral-enriched hydrating booster serum|Volcanic Water, Hyaluronic Acid, Salicylic Acid|3100.0|48|vichy_mineral89.png
+8|Some By Mi AHA BHA PHA Toner|Some By Mi|South Korea|Toner|Chemical exfoliating toner with triple acids|AHA, BHA, PHA, Glycerin, Fermented Plant Extract|1750.0|52|somebymi_toner.png
+9|Innisfree Green Tea Seed Serum|Innisfree|South Korea|Serum|Antioxidant serum with green tea extract|Green Tea Seed Oil, Glycerin, Water|2400.0|58|innisfree_green_tea.png
+10|Biore UV Aqua Rich Sunscreen|Biore|Japan|Sunscreen|Lightweight UV protection with aqua essence|Zinc Oxide, Water, Glycerin, UV Filters|1200.0|70|biore_sunscreen.png
+11|Neutrogena Hydro Boost Gel|Neutrogena|USA|Moisturizer|Hydrating gel moisturizer with hyaluronic acid|Hyaluronic Acid, Glycerin, Water|2100.0|65|neutrogena_hydro_boost.png
+12|The Ordinary Niacinamide 10%|The Ordinary|Canada|Serum|High-strength niacinamide serum for pore minimizing|Niacinamide, Zinc PCA, Squalane|950.0|80|theordinary_niacinamide.png
+13|cos|COSRX|All Origins|All Categories|1|1|100.0|11|heatmap.png
