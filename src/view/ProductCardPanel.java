@@ -16,13 +16,24 @@ public class ProductCardPanel extends JPanel {
         setBackground(UIConstants.WARM_BEIGE);
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Product image placeholder
-        JPanel imagePlaceholder = new JPanel();
-        imagePlaceholder.setBackground(UIConstants.MUTED_GRAY);
-        imagePlaceholder.setMaximumSize(new Dimension(120, 120));
-        imagePlaceholder.setPreferredSize(new Dimension(120, 120));
-        imagePlaceholder.setAlignmentX(Component.CENTER_ALIGNMENT);
-        add(imagePlaceholder);
+        // Product image
+        JLabel imageLabel = new JLabel();
+        try {
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/" + product.getImagePath()));
+            Image scaledImage = icon.getImage().getScaledInstance(120, 120, Image.SCALE_SMOOTH);
+            imageLabel.setIcon(new ImageIcon(scaledImage));
+        } catch (Exception e) {
+            imageLabel.setBackground(UIConstants.MUTED_GRAY);
+            imageLabel.setOpaque(true);
+            imageLabel.setText("No Image");
+            imageLabel.setForeground(Color.WHITE);
+        }
+        imageLabel.setMaximumSize(new Dimension(120, 120));
+        imageLabel.setPreferredSize(new Dimension(120, 120));
+        imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        imageLabel.setVerticalAlignment(JLabel.CENTER);
+        add(imageLabel);
 
         add(Box.createVerticalStrut(8));
 
