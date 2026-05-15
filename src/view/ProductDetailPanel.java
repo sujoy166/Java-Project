@@ -60,11 +60,21 @@ public class ProductDetailPanel extends JPanel {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
 
-        // Image placeholder (West)
+        // Image (West)
         imageLabel = new JLabel();
-        imageLabel.setBackground(UIConstants.MUTED_GRAY);
-        imageLabel.setOpaque(true);
+        try {
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/" + selectedProduct.getImagePath()));
+            Image scaledImage = icon.getImage().getScaledInstance(240, 240, Image.SCALE_SMOOTH);
+            imageLabel.setIcon(new ImageIcon(scaledImage));
+        } catch (Exception e) {
+            imageLabel.setBackground(UIConstants.MUTED_GRAY);
+            imageLabel.setOpaque(true);
+            imageLabel.setText("No Image");
+            imageLabel.setForeground(Color.WHITE);
+        }
         imageLabel.setPreferredSize(new Dimension(240, 240));
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        imageLabel.setVerticalAlignment(JLabel.CENTER);
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.anchor = GridBagConstraints.NORTHWEST;
